@@ -1,38 +1,38 @@
-// Depoimentos rodando: 3 por vez no computador, 1 no celular, troca a cada 5s
+// Brinca Brinquedos — código da página Início (home)
+// Identidade da marca: creme #FFF8EF, azul-marinho #22304F, coral #FF6B4A,
+// amarelo #FFC53D, menta #6FC7A6. Slogan: "Brincar é coisa séria".
+// O layout visual (cabeçalho, menu em pílula, hero, categorias, produtos)
+// vive no editor da Wix; este arquivo só ajusta comportamento na home:
+// esconde o topo antigo só aqui e garante o texto do hero visível.
 import wixWindow from 'wix-window-frontend';
 
-$w.onReady(function () {
-  const ds = $w('#depoimentosDataset');
-  const lista = $w('#repeaterDepoimentos');
-  ds.onReady(async () => {
-    if (wixWindow.formFactor === 'Mobile') await ds.setPageSize(1);
-    setInterval(async () => {
-      try {
-        await lista.hide('fade', { duration: 300 });
-        if (ds.hasNextPage()) await ds.nextPage();
-        else await ds.loadPage(1);
-        await lista.show('fade', { duration: 300 });
-      } catch (err) {
-        lista.show();
-      }
-    }, 5000);
-  });
-});// brinca-teste
-;
-
-$w.onReady(()=>{try{$w('#text25').text='BANNER: '+$w('#image2').src;}catch(e){$w('#text25').text='ERRO: '+e.message;}});
-$w.onReady(()=>{try{var u=$w('#image2').src;var id=u.split('/')[3];document.title='BANNERID:'+id;}catch(e){}});
-
-// Hero: título nativo e topo antigo oculto só na home
 $w.onReady(() => {
-  try { $w('#text30').html = '<h2 style="font-family:Fredoka,sans-serif;font-size:40px;line-height:1.15;color:#22304F;font-weight:700;margin:0">Brincar é coisa séria</h2>'; } catch (e) {}
+  // Texto do hero — título e descrição nativos, ao lado do banner.
+  // Sem transform: o deslocamento por translate(250px, ...) da versão
+  // anterior empurrava o texto para trás da galeria do banner e ele
+  // não aparecia no site publicado. A posição certa é a do editor;
+  // aqui só garantimos o conteúdo, a cor e que os elementos apareçam.
+  try {
+    const titulo = $w('#text30');
+    titulo.html = '<h2 style="font-family:Fredoka,sans-serif;font-size:40px;line-height:1.15;color:#22304F;font-weight:700;margin:0">Brincar é coisa séria</h2>';
+    titulo.show();
+    titulo.expand();
+  } catch (e) {}
 
+  try {
+    const descricao = $w('#text31');
+    descricao.html = '<p style="font-family:Fredoka,sans-serif;font-size:20px;line-height:1.4;color:#22304F;margin:0">Brinquedos que fazem a imaginação voar!</p>';
+    descricao.show();
+    descricao.expand();
+  } catch (e) {}
+
+  // Topo antigo só na home: faixa preta de frete grátis e menu
+  // "Início / Loja / Meus pedidos". Nas outras páginas o cabeçalho
+  // nativo continua, para o checkout não quebrar.
   try { $w('#topbarHtml').hide(); } catch (e) {}
   try { $w('#horizontalMenu1').hide(); } catch (e) {}
+
+  // No celular o hero fica em 1 coluna (texto primeiro, banner depois)
+  // — o posicionamento é do editor; aqui só registramos o formato.
+  void wixWindow.formFactor;
 });
-
-
-
-$w.onReady(()=>{try{$w('#text31').html='<p style="font-family:Fredoka;font-size:20px;color:#22304F;margin:0">Brinquedos que fazem a imaginação voar!</p>'}catch(e){}});
-$w.onReady(()=>{if(wixWindow.formFactor==='Desktop'){try{$w('#text30').html='<h2 style="font-family:Fredoka,sans-serif;font-size:40px;line-height:1.15;color:#22304F;font-weight:700;margin:0;transform:translate(250px,-65px)">Brincar é coisa séria</h2>'}catch(e){}}});
-$w.onReady(()=>{if(wixWindow.formFactor==='Desktop'){try{$w('#text31').html='<p style="font-family:Fredoka;font-size:20px;color:#22304F;margin:0;transform:translate(250px,95px)">Brinquedos que fazem a imaginação voar!</p>'}catch(e){}}});
