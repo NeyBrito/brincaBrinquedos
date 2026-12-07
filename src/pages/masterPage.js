@@ -36,6 +36,9 @@ function definirLink(e, url) {
 
 const HEX = /^#[0-9A-Fa-f]{6}$/;
 
+// Paleta da Brinca Brinquedos (docs/guia-layout.md)
+const MARCA = { barra: '#1F2A48', secundaria: '#E0603F' };
+
 // Preto ou branco, o que tiver mais contraste com o fundo
 function textoSobre(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -73,9 +76,10 @@ $w.onReady(async () => {
     return;
   }
 
-  // Cores da marca
-  const barra = HEX.test(c.corBarra || '') ? c.corBarra : null;
-  const secundaria = HEX.test(c.corSecundaria || '') ? c.corSecundaria : null;
+  // Cores da marca: as do CMS (EcomHome) mandam; sem cor válida lá,
+  // usa a paleta da Brinca (azul-marinho na barra, coral no letreiro).
+  const barra = HEX.test(c.corBarra || '') ? c.corBarra : MARCA.barra;
+  const secundaria = HEX.test(c.corSecundaria || '') ? c.corSecundaria : MARCA.secundaria;
   if (barra) {
     el('#rodape', (e) => {
       try { e.style.backgroundColor = barra; } catch (err) {}

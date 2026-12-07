@@ -1,36 +1,112 @@
 // Brinca Brinquedos — código da página Início (home)
-// Identidade da marca: creme #FFF8EF, azul-marinho #22304F, coral #FF6B4A,
-// amarelo #FFC53D, menta #6FC7A6. Slogan: "Brincar é coisa séria".
-// O layout visual (cabeçalho, menu em pílula, hero, categorias, produtos)
-// vive no editor da Wix; este arquivo só ajusta comportamento na home:
-// esconde o topo antigo só aqui e garante o texto do hero visível.
+// Identidade da marca (novo layout, ver docs/guia-layout.md):
+//   creme #FBF5EC · azul-marinho #1F2A48 · coral #EE6C4D (botão #C8492E)
+//   amarelo #F4C13D · menta #7FC4A4 · verde #3E9E78
+//   Fontes: Fredoka (títulos) + Nunito Sans (texto).
+// O layout visual (seções, posições, galerias da loja) vive no editor da Wix;
+// este arquivo só ajusta conteúdo e estilo de elementos que já existem.
+// Tudo é opcional: se um elemento não existir na página, o código só pula.
 import wixWindow from 'wix-window-frontend';
 
-$w.onReady(() => {
-  // Texto do hero — título e descrição nativos, ao lado do banner.
-  // Sem transform: o deslocamento por translate(250px, ...) da versão
-  // anterior empurrava o texto para trás da galeria do banner e ele
-  // não aparecia no site publicado. A posição certa é a do editor;
-  // aqui só garantimos o conteúdo, a cor e que os elementos apareçam.
+const COR = {
+  marinho: '#1F2A48',
+  texto: '#3A4563',
+  coral: '#E0603F',
+  botao: '#C8492E',
+  botaoHover: '#A93C25',
+  creme: '#FBF5EC',
+};
+
+// Executa sem quebrar o resto se o elemento não existir
+function el(id, fn) {
   try {
-    const titulo = $w('#text30');
-    titulo.html = '<h2 style="font-family:Fredoka,sans-serif;font-size:40px;line-height:1.15;color:#22304F;font-weight:700;margin:0">Brincar é coisa séria</h2>';
+    const e = $w(id);
+    if (e && e.id) fn(e);
+  } catch (err) {
+    // elemento ausente nesta página
+  }
+}
+
+// Estilo de botão da marca. Só cores, bordas e raio: tamanho e posição
+// continuam os do editor. Nem todo desenho de botão aceita todos os estilos;
+// cada um vai num try para um estilo recusado não derrubar os outros.
+function estiloBotao(b, tipo) {
+  const s = tipo === 'secundario'
+    ? { fundo: 'rgba(0,0,0,0)', texto: COR.marinho, borda: COR.marinho, hover: COR.marinho, hoverTexto: COR.creme }
+    : tipo === 'escuro'
+      ? { fundo: COR.marinho, texto: COR.creme, borda: COR.marinho, hover: '#121A30', hoverTexto: COR.creme }
+      : { fundo: COR.botao, texto: '#FFFFFF', borda: COR.botao, hover: COR.botaoHover, hoverTexto: '#FFFFFF' };
+  const passos = [
+    () => (b.style.backgroundColor = s.fundo),
+    () => (b.style.color = s.texto),
+    () => (b.style.borderColor = s.borda),
+    () => (b.style.borderWidth = tipo === 'secundario' ? '2px' : '0px'),
+    () => (b.style.borderRadius = '14px'),
+    () => (b.style.hover.backgroundColor = s.hover),
+    () => (b.style.hover.color = s.hoverTexto),
+  ];
+  passos.forEach((p) => {
+    try { p(); } catch (e) {}
+  });
+}
+
+// Botões da home, pelo texto atual deles (os IDs mudam entre templates).
+// rotulo: texto novo (null = mantém); tipo: primario | secundario | escuro.
+const BOTOES = {
+  'confira nossas ofertas': { rotulo: 'Explorar os brinquedos', tipo: 'primario' },
+  'explore nossa loja': { rotulo: 'Explorar os brinquedos', tipo: 'primario' },
+  'explorar os brinquedos': { rotulo: null, tipo: 'primario' },
+  'adicionar ao carrinho': { rotulo: null, tipo: 'primario' },
+  'ver produto': { rotulo: null, tipo: 'secundario' },
+  'cadastrar': { rotulo: null, tipo: 'escuro' },
+};
+
+// Textos de exemplo que sobraram do template e aparecem no site publicado
+const SOBRA_TEMPLATE = /^\s*(sou um par[aá]grafo|i'?m a paragraph)/i;
+
+$w.onReady(() => {
+  // Hero — título e descrição nativos, ao lado do banner.
+  // Sem transform: a posição certa é a do editor (um translate antigo
+  // empurrava o texto para trás da galeria e ele sumia no site publicado).
+  el('#text30', (titulo) => {
+    titulo.html = `<h1 style="font-family:Fredoka,sans-serif;font-size:56px;line-height:1;letter-spacing:-0.01em;color:${COR.marinho};font-weight:600;margin:0">Brincar é coisa <span style="color:${COR.coral}">séria.</span></h1>`;
     titulo.show();
     titulo.expand();
-  } catch (e) {}
+  });
 
-  try {
-    const descricao = $w('#text31');
-    descricao.html = '<p style="font-family:Fredoka,sans-serif;font-size:20px;line-height:1.4;color:#22304F;margin:0">Brinquedos que fazem a imaginação voar!</p>';
+  el('#text31', (descricao) => {
+    descricao.html = `<p style="font-family:'Nunito Sans',sans-serif;font-size:20px;line-height:1.5;color:${COR.texto};margin:0">Brinquedos seguros, educativos e divertidos para todas as idades.</p>`;
     descricao.show();
     descricao.expand();
-  } catch (e) {}
+  });
 
   // Topo antigo só na home: faixa preta de frete grátis e menu
   // "Início / Loja / Meus pedidos". Nas outras páginas o cabeçalho
   // nativo continua, para o checkout não quebrar.
-  try { $w('#topbarHtml').hide(); } catch (e) {}
-  try { $w('#horizontalMenu1').hide(); } catch (e) {}
+  el('#topbarHtml', (e) => e.hide());
+  el('#horizontalMenu1', (e) => e.hide());
+
+  // Some com o texto de exemplo do template ("Sou um parágrafo...")
+  try {
+    $w('Text').forEach((t) => {
+      try {
+        if (t.id === 'text30' || t.id === 'text31') return;
+        if (SOBRA_TEMPLATE.test(t.text || '')) t.collapse();
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  // Botões na cor da marca (e rótulos novos onde o layout pede)
+  try {
+    $w('Button').forEach((b) => {
+      try {
+        const regra = BOTOES[(b.label || '').trim().toLowerCase()];
+        if (!regra) return;
+        if (regra.rotulo) b.label = regra.rotulo;
+        estiloBotao(b, regra.tipo);
+      } catch (e) {}
+    });
+  } catch (e) {}
 
   // No celular o hero fica em 1 coluna (texto primeiro, banner depois)
   // — o posicionamento é do editor; aqui só registramos o formato.
