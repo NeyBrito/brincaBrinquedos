@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+BRINCA BRINQUEDOS — home (versão limpa, adaptada do HTML enviado pelo dono em 07/12/2026)
+Identidade: creme #FBF5EC, azul-marinho #1F2A48, coral #EE6C4D/#E0603F, amarelo #F4C13D, menta #7FC4A4.
+Largura máxima 1240px. Fontes: Fredoka (títulos) + Nunito Sans (texto).
+ADAPTAÇÕES (não inventar dados):
+- Topo, selo, preços e rodapé: placeholders ([ANO], [BAIRRO, CIDADE], [HORÁRIO], R$ [preço],
+  endereço, telefone e CNPJ) substituídos por informações reais da loja ou removidos.
+- Produtos: os 4 produtos de exemplo do modelo foram trocados pelos 9 produtos reais da loja,
+  com os preços reais (preço riscado + promocional). As ilustrações em SVG são genéricas,
+  do modelo — trocar pelas fotos reais de cada produto antes de publicar.
+- Idades nos cartões de produto foram removidas (a loja não tem idade cadastrada por produto).
+  Os cartões "Por idade" ligam para a prateleira, sem filtrar por idade.
+- O texto "Como um brinquedo entra na nossa loja" (Inmetro, etc.) é o texto editorial do
+  modelo enviado — conferir por produto antes de publicar como promessa.
+- Este arquivo é a página em HTML puro. Na Wix, o layout da home vive no editor;
+  usar este arquivo como prévia exata e como guia para aplicar as seções na Wix
+  (ou como Código Personalizado / embed na home).
+-->
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<title>Brinca Brinquedos</title>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF5EC}
+a{color:#1F2A48}a:hover{color:#C8492E}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.card:hover{transform:translateY(-3px)}
+.btn:hover{filter:brightness(0.94)}
+.age:hover{border-color:#1F2A48}
+</style>
+<div style="font-family: 'Nunito Sans', system-ui, sans-serif; color: #1F2A48; background: #FBF5EC; overflow-x: hidden" data-canvas-width="1440" data-canvas-height="3600" data-document-role="page" data-label="Página inicial">
+
+  <!-- faixa topo -->
+  <div style="background: #1F2A48; color: #FBF5EC; font-size: 14px; font-weight: 600">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 10px; padding-bottom: 10px">
+      <span>Frete grátis para todo o Brasil · Parcele em até 12x sem juros</span>
+      <span>Compra segura · Trocas em até 7 dias</span>
+    </div>
+  </div>
+
+  <!-- navegação -->
+  <header class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 22px; padding-bottom: 22px">
+    <a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+      <span style="position: relative; width: 52px; height: 52px; border-radius: 15px; background: #EE6C4D; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 34px; color: #FFFFFF; line-height: 1">B<span style="position: absolute; top: 7px; right: 7px; width: 11px; height: 11px; border-radius: 50%; background: #F4C13D"></span><span style="position: absolute; bottom: 7px; left: 7px; width: 8px; height: 8px; border-radius: 50%; background: #3E9E78"></span></span>
+      <span style="display: flex; flex-direction: column; line-height: 1">
+        <span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; color: #E0603F">brinca</span>
+        <span style="font-weight: 800; font-size: 10px; letter-spacing: 0.42em; color: #1F2A48; margin-top: 3px">BRINQUEDOS</span>
+      </span>
+    </a>
+    <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 700; font-size: 16px">
+      <a href="#idades" style="text-decoration: none">Por idade</a>
+      <a href="#prateleira" style="text-decoration: none">Novidades</a>
+      <a href="#lista" style="text-decoration: none">Lista de presentes</a>
+      <a href="#loja" style="text-decoration: none">A loja</a>
+    </nav>
+    <div style="display: flex; gap: 10px">
+      <button aria-label="Buscar" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #1F2A48; background: transparent; color: #1F2A48; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+      <button class="btn" style="height: 46px; padding: 0 20px; border-radius: 23px; border: 0; background: #1F2A48; color: #FBF5EC; font: 700 16px 'Nunito Sans', sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>Sacola (0)</button>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 40px; padding-bottom: 88px">
+    <div style="flex: 1 1 460px; min-width: 0">
+      <p style="margin: 0 0 20px; display: inline-block; background: #F4C13D; color: #1F2A48; font-weight: 800; font-size: 14px; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 8px; transform: rotate(-2deg)">LOJA DE BRINQUEDOS</p>
+      <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(52px, 7vw, 96px); line-height: 0.95; letter-spacing: -0.01em; color: #1F2A48">Brincar é<br>coisa <span style="color: #E0603F">séria.</span></h1>
+      <p style="margin: 28px 0 0; max-width: 470px; font-size: 20px; line-height: 1.5; color: #3A4563">Brinquedos seguros, educativos e divertidos para todas as idades. Cada um passou pelas nossas mãos (e pelas dos nossos filhos) antes de chegar à prateleira.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+        <a class="btn" href="#prateleira" style="display: inline-flex; align-items: center; height: 56px; padding: 0 28px; border-radius: 14px; background: #C8492E; color: #FFFFFF; font-weight: 800; font-size: 17px; text-decoration: none">Explorar os brinquedos</a>
+        <a href="#idades" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 14px; border: 2px solid #1F2A48; color: #1F2A48; font-weight: 800; font-size: 17px; text-decoration: none">Escolher por idade</a>
+      </div>
+    </div>
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
+      <svg sc-camel-view-box="0 0 520 480" style="width: 100%; max-width: 540px; height: auto" aria-hidden="true">
+        <rect x="20" y="40" width="480" height="420" rx="48" fill="#F3E4CF"></rect>
+        <circle cx="440" cy="92" r="26" fill="#7FC4A4"></circle>
+        <path d="M78 96 l10 20 22 3 -16 15 4 22 -20 -11 -20 11 4 -22 -16 -15 22 -3z" fill="#F4C13D"></path>
+        <path d="M395 190 l28 46 h-56z" fill="#EE6C4D"></path>
+        <circle cx="300" cy="120" r="9" fill="#3E9E78"></circle>
+        <rect x="70" y="402" width="390" height="10" rx="5" fill="#E3CFB2"></rect>
+        <g transform="rotate(-6 135 345)"><rect x="80" y="290" width="110" height="110" rx="12" fill="#7FC4A4"></rect><text x="135" y="368" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="64" fill="#FFFFFF">a</text></g>
+        <rect x="196" y="300" width="100" height="100" rx="12" fill="#F4C13D"></rect>
+        <text x="246" y="372" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="60" fill="#FFFFFF">b</text>
+        <g transform="rotate(8 170 240)"><rect x="120" y="190" width="104" height="104" rx="12" fill="#EE6C4D"></rect><text x="172" y="265" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="62" fill="#FFFFFF">c</text></g>
+        <g transform="translate(300 300)"><path d="M10 70 C10 40 30 34 52 34 L74 10 C80 3 88 0 98 0 L130 0 C142 0 150 6 156 16 L172 40 C186 42 196 52 196 70 L196 84 L10 84z" fill="#3E9E78"></path><path d="M84 16 h18 v24 h-38z M114 16 h16 c6 0 10 4 13 9 l9 15 h-38z" fill="#CFEBDD"></path><circle cx="52" cy="90" r="20" fill="#F4C13D"></circle><circle cx="52" cy="90" r="8" fill="#F3E4CF"></circle><circle cx="156" cy="90" r="20" fill="#F4C13D"></circle><circle cx="156" cy="90" r="8" fill="#F3E4CF"></circle></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- por idade -->
+  <section id="idades" style="background: #FFFFFF; border-top: 2px solid #1F2A48; border-bottom: 2px solid #1F2A48">
+    <div class="wrap" style="padding-top: 64px; padding-bottom: 64px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; margin-bottom: 32px">
+        <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.05">Pra quem é o presente?</h2>
+        <p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.5; color: #3A4563">Separamos tudo pela fase da criança, não pela embalagem.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+        <a class="age" href="#prateleira" style="display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 20px; border: 2px solid transparent; background: #FCE4DC; text-decoration: none; color: #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px; line-height: 1">0–1</span><span style="font-weight: 700; font-size: 16px">Bebês</span><span style="font-size: 14px; color: #3A4563">Mordedores, móbiles, chocalhos</span></a>
+        <a class="age" href="#prateleira" style="display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 20px; border: 2px solid transparent; background: #FDF0CC; text-decoration: none; color: #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px; line-height: 1">1–3</span><span style="font-weight: 700; font-size: 16px">Primeiros passos</span><span style="font-size: 14px; color: #3A4563">Empurrar, encaixar, empilhar</span></a>
+        <a class="age" href="#prateleira" style="display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 20px; border: 2px solid transparent; background: #DDF0E6; text-decoration: none; color: #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px; line-height: 1">3–5</span><span style="font-weight: 700; font-size: 16px">Faz de conta</span><span style="font-size: 14px; color: #3A4563">Cozinhas, fantasias, bonecos</span></a>
+        <a class="age" href="#prateleira" style="display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 20px; border: 2px solid transparent; background: #E2E6F0; text-decoration: none; color: #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px; line-height: 1">6–8</span><span style="font-weight: 700; font-size: 16px">Construir e descobrir</span><span style="font-size: 14px; color: #3A4563">Ciência, montar, jogos de regra</span></a>
+        <a class="age" href="#prateleira" style="display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 20px; border: 2px solid transparent; background: #F3E4CF; text-decoration: none; color: #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px; line-height: 1">9+</span><span style="font-weight: 700; font-size: 16px">Desafios</span><span style="font-size: 14px; color: #3A4563">Estratégia, quebra-cabeças, robótica</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- prateleira -->
+  <section id="prateleira" class="wrap" style="padding-top: 88px; padding-bottom: 88px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; margin-bottom: 36px">
+      <div>
+        <p style="margin: 0 0 8px; font-weight: 800; font-size: 14px; letter-spacing: 0.12em; color: #C8492E">DESTAQUES DA LOJA</p>
+        <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.05">Na prateleira</h2>
+      </div>
+      <a href="#" style="font-weight: 800; font-size: 17px">Ver todos os brinquedos →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #DDF0E6; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 62%" aria-hidden="true"><rect x="30" y="110" width="66" height="66" rx="8" fill="#EE6C4D"></rect><rect x="104" y="110" width="66" height="66" rx="8" fill="#F4C13D"></rect><rect x="67" y="40" width="66" height="66" rx="8" fill="#1F2A48" transform="rotate(-7 100 73)"></rect><circle cx="100" cy="73" r="14" fill="#7FC4A4"></circle></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Mala Educativa</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 457,90</span> R$ 327,00</p>
+      </article>
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #FDF0CC; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 66%" aria-hidden="true"><path d="M20 130 C20 102 38 96 58 96 L80 72 C86 66 92 64 100 64 L128 64 C138 64 145 69 150 78 L164 100 C176 102 184 112 184 128 L184 140 L20 140z" fill="#EE6C4D"></path><path d="M88 78 h16 v20 h-32z M116 78 h12 c6 0 9 3 12 8 l7 12 h-31z" fill="#FCE4DC"></path><circle cx="60" cy="146" r="18" fill="#1F2A48"></circle><circle cx="60" cy="146" r="7" fill="#FDF0CC"></circle><circle cx="148" cy="146" r="18" fill="#1F2A48"></circle><circle cx="148" cy="146" r="7" fill="#FDF0CC"></circle></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Jogo de Pesca</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 222,90</span> R$ 159,00</p>
+      </article>
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #E2E6F0; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 66%" aria-hidden="true"><rect x="28" y="56" width="20" height="96" rx="6" fill="#EE6C4D"></rect><rect x="58" y="64" width="20" height="80" rx="6" fill="#F4C13D"></rect><rect x="88" y="72" width="20" height="64" rx="6" fill="#7FC4A4"></rect><rect x="118" y="80" width="20" height="48" rx="6" fill="#3E9E78"></rect><rect x="148" y="88" width="20" height="32" rx="6" fill="#1F2A48"></rect><path d="M150 40 l26 -14" stroke="#1F2A48" stroke-width="6" stroke-linecap="round"></path><circle cx="181" cy="23" r="9" fill="#1F2A48"></circle></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Mini Bateria</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 488,90</span> R$ 349,00</p>
+      </article>
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #FCE4DC; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 62%" aria-hidden="true"><path d="M30 30 h60 v22 a12 12 0 0 0 0 24 v24 h-60z" fill="#7FC4A4"></path><path d="M100 30 h70 v70 h-24 a12 12 0 0 1 -24 0 h-22z" fill="#F4C13D"></path><path d="M30 110 h70 v70 h-70z" fill="#1F2A48"></path><path d="M110 110 h60 v70 h-60 v-22 a12 12 0 0 0 0 -24z" fill="#EE6C4D"></path></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Pianinho Musical</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 835,90</span> R$ 597,00</p>
+      </article>
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #DDF0E6; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 62%" aria-hidden="true"><rect x="30" y="110" width="66" height="66" rx="8" fill="#EE6C4D"></rect><rect x="104" y="110" width="66" height="66" rx="8" fill="#F4C13D"></rect><rect x="67" y="40" width="66" height="66" rx="8" fill="#1F2A48" transform="rotate(-7 100 73)"></rect><circle cx="100" cy="73" r="14" fill="#7FC4A4"></circle></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Radinho Infantil Recarregável</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 275,90</span> R$ 197,00</p>
+      </article>
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #FDF0CC; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 66%" aria-hidden="true"><path d="M20 130 C20 102 38 96 58 96 L80 72 C86 66 92 64 100 64 L128 64 C138 64 145 69 150 78 L164 100 C176 102 184 112 184 128 L184 140 L20 140z" fill="#EE6C4D"></path><path d="M88 78 h16 v20 h-32z M116 78 h12 c6 0 9 3 12 8 l7 12 h-31z" fill="#FCE4DC"></path><circle cx="60" cy="146" r="18" fill="#1F2A48"></circle><circle cx="60" cy="146" r="7" fill="#FDF0CC"></circle><circle cx="148" cy="146" r="18" fill="#1F2A48"></circle><circle cx="148" cy="146" r="7" fill="#FDF0CC"></circle></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Abelhinha Dançante Musical</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 166,90</span> R$ 119,00</p>
+      </article>
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #E2E6F0; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 66%" aria-hidden="true"><rect x="28" y="56" width="20" height="96" rx="6" fill="#EE6C4D"></rect><rect x="58" y="64" width="20" height="80" rx="6" fill="#F4C13D"></rect><rect x="88" y="72" width="20" height="64" rx="6" fill="#7FC4A4"></rect><rect x="118" y="80" width="20" height="48" rx="6" fill="#3E9E78"></rect><rect x="148" y="88" width="20" height="32" rx="6" fill="#1F2A48"></rect><path d="M150 40 l26 -14" stroke="#1F2A48" stroke-width="6" stroke-linecap="round"></path><circle cx="181" cy="23" r="9" fill="#1F2A48"></circle></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Kit Ovinhos Montessori</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 79,90</span> R$ 57,00</p>
+      </article>
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #FCE4DC; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 62%" aria-hidden="true"><path d="M30 30 h60 v22 a12 12 0 0 0 0 24 v24 h-60z" fill="#7FC4A4"></path><path d="M100 30 h70 v70 h-24 a12 12 0 0 1 -24 0 h-22z" fill="#F4C13D"></path><path d="M30 110 h70 v70 h-70z" fill="#1F2A48"></path><path d="M110 110 h60 v70 h-60 v-22 a12 12 0 0 0 0 -24z" fill="#EE6C4D"></path></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Dinossauro T-Rex</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 193,90</span> R$ 138,00</p>
+      </article>
+
+      <article class="card" style="display: flex; flex-direction: column; transition: transform .2s">
+        <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #DDF0E6; display: flex; align-items: center; justify-content: center">
+          <svg sc-camel-view-box="0 0 200 200" style="width: 62%" aria-hidden="true"><rect x="30" y="110" width="66" height="66" rx="8" fill="#EE6C4D"></rect><rect x="104" y="110" width="66" height="66" rx="8" fill="#F4C13D"></rect><rect x="67" y="40" width="66" height="66" rx="8" fill="#1F2A48" transform="rotate(-7 100 73)"></rect><circle cx="100" cy="73" r="14" fill="#7FC4A4"></circle></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Mochila Infantil à Prova d'Água</h3>
+        <p style="margin: 14px 0 0; font-weight: 800; font-size: 19px"><span style="font-weight: 600; font-size: 15px; color: #3A4563; text-decoration: line-through">De R$ 179,90</span> R$ 128,00</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- como escolhemos -->
+  <section style="background: #F3E4CF">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px 72px; padding-top: 88px; padding-bottom: 88px">
+      <div style="flex: 1 1 340px; min-width: 0">
+        <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.05">Como um brinquedo entra na nossa loja</h2>
+        <p style="margin: 20px 0 0; font-size: 18px; line-height: 1.55; color: #3A4563">A gente recusa muito mais do que aceita. Antes de ir pra prateleira, todo brinquedo precisa passar por quatro perguntas.</p>
+      </div>
+      <ol style="flex: 1.4 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+        <li style="display: flex; gap: 24px; padding: 22px 0; border-top: 2px solid #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; color: #C8492E; width: 44px; flex: none">01</span><div><h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 23px">É seguro?</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: #3A4563">Selo do Inmetro, tinta atóxica, peças do tamanho certo pra idade indicada.</p></div></li>
+        <li style="display: flex; gap: 24px; padding: 22px 0; border-top: 2px solid #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; color: #C8492E; width: 44px; flex: none">02</span><div><h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 23px">Aguenta o tranco?</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: #3A4563">Se quebra na primeira semana, não serve. Preferimos madeira, tecido e plástico grosso.</p></div></li>
+        <li style="display: flex; gap: 24px; padding: 22px 0; border-top: 2px solid #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; color: #C8492E; width: 44px; flex: none">03</span><div><h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 23px">Ensina sem parecer aula?</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: #3A4563">Coordenação, raciocínio, imaginação. Tudo isso, mas escondido dentro da brincadeira.</p></div></li>
+        <li style="display: flex; gap: 24px; padding: 22px 0; border-top: 2px solid #1F2A48; border-bottom: 2px solid #1F2A48"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; color: #C8492E; width: 44px; flex: none">04</span><div><h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 23px">A criança volta pra ele?</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: #3A4563">O teste final. Brinquedo bom é aquele que sai da caixa de novo no dia seguinte.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- lista de presentes -->
+  <section id="lista" class="wrap" style="padding-top: 88px; padding-bottom: 88px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px; background: #7FC4A4; border-radius: 32px; padding: 56px; box-sizing: border-box">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.05; color: #1F2A48">Aniversário chegando?<br>Faça uma lista.</h2>
+        <p style="margin: 18px 0 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: #1F2A48">Monte a lista de presentes do aniversário ou do chá de bebê com a gente. Os convidados escolhem pelo site ou na loja, e ninguém dá o mesmo brinquedo duas vezes.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; flex: 0 1 300px">
+        <a class="btn" href="#" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: #1F2A48; color: #FBF5EC; font-weight: 800; font-size: 17px; text-decoration: none">Criar minha lista</a>
+        <a href="#" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 2px solid #1F2A48; color: #1F2A48; font-weight: 800; font-size: 17px; text-decoration: none">Encontrar uma lista</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- a loja -->
+  <section id="loja" style="background: #1F2A48; color: #FBF5EC">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px 72px; padding-top: 88px; padding-bottom: 88px">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <p style="margin: 0 0 10px; font-weight: 800; font-size: 14px; letter-spacing: 0.12em; color: #F4C13D">A LOJA</p>
+        <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 52px; line-height: 1">Brincar é coisa séria.</h2>
+        <p style="margin: 22px 0 0; max-width: 500px; font-size: 18px; line-height: 1.6; color: #D9DDE8">Nossa missão é levar brincadeira de verdade para as crianças: brinquedos que estimulam a imaginação, o aprendizado e o desenvolvimento — porque brincar é coisa séria. Loja online, com entrega para todo o Brasil.</p>
+      </div>
+      <dl style="flex: 1 1 360px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px 32px; align-content: start">
+        <div><dt style="font-weight: 800; font-size: 13px; letter-spacing: 0.1em; color: #7FC4A4">ENDEREÇO</dt><dd style="margin: 8px 0 0; font-size: 18px; line-height: 1.5">Loja online<br>Entrega para todo o Brasil</dd></div>
+        <div><dt style="font-weight: 800; font-size: 13px; letter-spacing: 0.1em; color: #7FC4A4">HORÁRIO</dt><dd style="margin: 8px 0 0; font-size: 18px; line-height: 1.5">Frete grátis<br>Parcele em até 12x</dd></div>
+        <div><dt style="font-weight: 800; font-size: 13px; letter-spacing: 0.1em; color: #7FC4A4">WHATSAPP</dt><dd style="margin: 8px 0 0; font-size: 18px; line-height: 1.5"><a href="https://wa.me/5516997162434" style="color: inherit">(16) 99716-2434</a></dd></div>
+        <div><dt style="font-weight: 800; font-size: 13px; letter-spacing: 0.1em; color: #7FC4A4">INSTAGRAM</dt><dd style="margin: 8px 0 0; font-size: 18px; line-height: 1.5"><a href="https://instagram.com/brincaBrinquedos" style="color: inherit">@brincabrinquedos</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- rodapé -->
+  <footer class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding-top: 32px; padding-bottom: 40px; font-size: 14px; color: #3A4563">
+    <span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; color: #E0603F">brinca</span>
+    <nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600">
+      <a href="#">Trocas e devoluções</a>
+      <a href="#">Entregas</a>
+      <a href="#">Fale com a gente</a>
+    </nav>
+    <span>© 2026 Brinca Brinquedos</span>
+  </footer>
+</div>
+
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:3600}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+
+
+</body></html>
