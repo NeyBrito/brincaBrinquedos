@@ -64,6 +64,16 @@ const BOTOES = {
 // Textos de exemplo que sobraram do template e aparecem no site publicado
 const SOBRA_TEMPLATE = /^\s*(sou um par[aá]grafo|i'?m a paragraph)/i;
 
+// Títulos de seção que já existem no editor, com o texto do novo layout
+const TITULOS = [
+  { de: /^\W*produtos? (em )?destaque\W*$/i, para: 'Na prateleira' },
+  { de: /^\W*perguntas frequentes\W*$/i, para: 'Perguntas frequentes' },
+];
+
+function tituloSecao(texto) {
+  return `<h2 style="font-family:Fredoka,sans-serif;font-size:44px;line-height:1.05;color:${COR.marinho};font-weight:600;margin:0">${texto}</h2>`;
+}
+
 $w.onReady(() => {
   // Hero — título e descrição nativos, ao lado do banner.
   // Sem transform: a posição certa é a do editor (um translate antigo
@@ -87,11 +97,18 @@ $w.onReady(() => {
   el('#horizontalMenu1', (e) => e.hide());
 
   // Some com o texto de exemplo do template ("Sou um parágrafo...")
+  // e põe os títulos de seção no texto e na fonte do novo layout.
   try {
     $w('Text').forEach((t) => {
       try {
         if (t.id === 'text30' || t.id === 'text31') return;
-        if (SOBRA_TEMPLATE.test(t.text || '')) t.collapse();
+        const texto = (t.text || '').trim();
+        if (SOBRA_TEMPLATE.test(texto)) {
+          t.collapse();
+          return;
+        }
+        const titulo = TITULOS.find((r) => r.de.test(texto));
+        if (titulo) t.html = tituloSecao(titulo.para);
       } catch (e) {}
     });
   } catch (e) {}
