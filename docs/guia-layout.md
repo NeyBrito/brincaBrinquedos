@@ -26,13 +26,14 @@ checkout, meus pedidos e lista de desejos. São eles que fazem a loja funcionar.
 
 ## Antes de começar
 
-1. **Cores do site** (Design do site › Cores): creme `#FBF5EC` (fundo),
-   azul-marinho `#1F2A48` (texto e títulos), coral `#EE6C4D` (marca),
-   coral escuro `#C8492E` (botões), amarelo `#F4C13D`, menta `#7FC4A4`, verde `#3E9E78`.
+1. **Cores do site** (Design do site › Cores): creme `#FAF5ED` (fundo),
+   azul-marinho `#212A46` (texto e títulos), coral `#DE7456` (marca),
+   amarelo `#ECC358`, verde-menta `#599C7B` (paleta oficial da marca, a mesma do cofre `Marca/Identidade.md`).
+   Coral escuro `#C8492E` só como tom derivado em botão com texto branco (o coral `#DE7456` com branco fica com pouco contraste).
 2. **Fontes** (Design do site › Textos › Fontes › Carregar fontes): adicione
-   **Fredoka** (títulos) e **Nunito Sans** (texto), ambas gratuitas no Google Fonts.
+   **Baloo 2** (a palavra "brinca" do logo, regra da marca), **Fredoka** (títulos) e **Nunito Sans** (texto), todas gratuitas no Google Fonts.
    Sem a Fredoka carregada, o título do hero aparece numa fonte substituta.
-3. Fundo de todas as faixas da home: creme `#FBF5EC`, a não ser onde está indicado abaixo.
+3. Fundo de todas as faixas da home: creme `#FAF5ED`, a não ser onde está indicado abaixo.
 
 ## Home, de cima para baixo
 
@@ -42,11 +43,11 @@ checkout, meus pedidos e lista de desejos. São eles que fazem a loja funcionar.
 | 2 | Cabeçalho: logo, menu, busca, sacola | Deixar **um** menu só. Hoje existem dois quase iguais (menu principal e barra de categorias): mantenha a barra de categorias e apague o outro menu da home. |
 | 3 | Hero: título grande à esquerda, ilustração ou banner à direita | Manter `#text30`/`#text31` (o código põe o texto novo). Apagar o parágrafo "Sou um parágrafo..." (o código já o esconde, mas o certo é removê-lo). Botão principal coral, raio 14px. |
 | 4 | Faixa de benefícios | Manter `#beneficiosDesktop`/`#beneficiosMobile`. Texto marinho sobre creme, sem ícones em círculo colorido. |
-| 5 | "Pra quem é o presente?" (fundo branco, linha marinho 2px em cima e embaixo) | Substitui "Nossas Categorias". Os cartões arredondados (20px) levam às categorias reais: Pelúcias, Carrinhos, Bonecas, Blocos de Montar, Jogos, Educativos, Madeira, Promoções. |
+| 5 | "Pra quem é o presente?" (fundo branco, linha marinho 2px em cima e embaixo) | Substitui "Nossas Categorias". Os cartões arredondados (20px) levam às categorias que existem na loja publicada: Brinquedos, Roupa de bebê e as faixas de idade (0–1, 1–3, 3–5, 6+). |
 | 6 | "Na prateleira" | A galeria de "Produtos em Destaque" fica aqui. Fotos com cantos de 24px, nome em Fredoka 22px, preço em negrito. **Apagar a segunda lista de produtos ("Brinquedos")**, que hoje repete os mesmos itens. |
-| 7 | "Como um brinquedo entra na nossa loja" (fundo `#F3E4CF`) | Seção nova: lista numerada 01–04 com linhas marinho. Conferir se as promessas (selo Inmetro etc.) valem para todos os produtos antes de publicar. |
+| 7 | "Como um brinquedo entra na nossa loja" (fundo `#F3E4CF`) | Seção nova: lista numerada 01–04 com linhas marinho. Sem selo Inmetro confirmado por produto, não prometer Inmetro nem material atóxico (texto do `home.html` já corrigido). |
 | 8 | Perguntas frequentes | Manter o FAQ atual; só trocar as cores para marinho sobre creme. |
-| 9 | Newsletter (fundo menta `#7FC4A4`, cantos 32px) | Manter o formulário atual. O botão "Cadastrar" fica marinho (o código já aplica). |
+| 9 | Newsletter (fundo menta `#599C7B`, cantos 32px) | Manter o formulário atual. O botão "Cadastrar" fica marinho (o código já aplica). |
 | 10 | Rodapé (marinho) | Manter tudo. A cor vem do CMS; sem cor lá, o código usa o marinho da marca. |
 
 A seção "Lista de presentes" do `home.html` depende de um recurso que a loja

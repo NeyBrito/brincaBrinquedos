@@ -36,8 +36,8 @@ function definirLink(e, url) {
 
 const HEX = /^#[0-9A-Fa-f]{6}$/;
 
-// Paleta da Brinca Brinquedos (docs/guia-layout.md)
-const MARCA = { barra: '#1F2A48', secundaria: '#E0603F' };
+// Paleta oficial da Brinca Brinquedos (docs/guia-layout.md e cofre Marca/Identidade.md)
+const MARCA = { barra: '#212A46', secundaria: '#DE7456' };
 
 // Preto ou branco, o que tiver mais contraste com o fundo
 function textoSobre(hex) {

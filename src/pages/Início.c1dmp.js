@@ -1,20 +1,20 @@
 // Brinca Brinquedos — código da página Início (home)
 // Identidade da marca (novo layout, ver docs/guia-layout.md):
-//   creme #FBF5EC · azul-marinho #1F2A48 · coral #EE6C4D (botão #C8492E)
-//   amarelo #F4C13D · menta #7FC4A4 · verde #3E9E78
-//   Fontes: Fredoka (títulos) + Nunito Sans (texto).
+//   creme #FAF5ED · azul-marinho #212A46 · coral #DE7456 (botão #C8492E)
+//   amarelo #ECC358 · verde-menta #599C7B (paleta oficial, cofre Marca/Identidade.md)
+//   Fontes: Baloo 2 (logo) · Fredoka (títulos) + Nunito Sans (texto).
 // O layout visual (seções, posições, galerias da loja) vive no editor da Wix;
 // este arquivo só ajusta conteúdo e estilo de elementos que já existem.
 // Tudo é opcional: se um elemento não existir na página, o código só pula.
 import wixWindow from 'wix-window-frontend';
 
 const COR = {
-  marinho: '#1F2A48',
+  marinho: '#212A46',
   texto: '#3A4563',
-  coral: '#E0603F',
+  coral: '#DE7456',
   botao: '#C8492E',
   botaoHover: '#A93C25',
-  creme: '#FBF5EC',
+  creme: '#FAF5ED',
 };
 
 // Executa sem quebrar o resto se o elemento não existir
@@ -85,7 +85,7 @@ $w.onReady(() => {
   });
 
   el('#text31', (descricao) => {
-    descricao.html = `<p style="font-family:'Nunito Sans',sans-serif;font-size:20px;line-height:1.5;color:${COR.texto};margin:0">Brinquedos seguros, educativos e divertidos para todas as idades.</p>`;
+    descricao.html = `<p style="font-family:'Nunito Sans',sans-serif;font-size:20px;line-height:1.5;color:${COR.texto};margin:0">Brinquedos educativos para brincar longe da tela: mãos ocupadas, cabeça trabalhando.</p>`;
     descricao.show();
     descricao.expand();
   });
